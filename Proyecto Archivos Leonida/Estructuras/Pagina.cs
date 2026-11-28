@@ -21,4 +21,8 @@ namespace Proyecto_Archivos_Leonida.Estructuras
             Descripcion = descripcion;
         }
     }
+
+
+
+    
 }
