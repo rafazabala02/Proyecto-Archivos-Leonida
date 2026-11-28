@@ -12,7 +12,6 @@ namespace Proyecto_Archivos_Leonida.Estructuras
         public int Numero;
         public Image Imagen;
         public string Descripcion;
-
         public Pagina() { }
 
         public Pagina(int numero, Image imagen, string descripcion)
