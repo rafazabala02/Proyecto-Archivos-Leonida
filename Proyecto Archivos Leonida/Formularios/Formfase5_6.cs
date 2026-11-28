@@ -9,27 +9,25 @@ namespace Proyecto_Archivos_Leonida.Formularios
     {
         private Bicola<Pagina> bicolaPaginas;
         private string audioBase64 = "";
-        private AudioPlayer audio = new AudioPlayer();
 
         public Formfase5_6()
         {
             InitializeComponent();
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.SizeMode= PictureBoxSizeMode.Zoom;
             this.FormClosing += Formfase5_6_FormClosing;
         }
 
         public void CargarDatos(ColaConBicola<Registro> colaGuardado)
         {
-            StoryBuilder constructor = new StoryBuilder();
-            var resultado = constructor.Construir(colaGuardado);
-            bicolaPaginas = resultado.Item1;
-            audioBase64 = resultado.Item2;
+            StoryBuilder constructor= new StoryBuilder();
+            var resultado= constructor.Construir(colaGuardado);
+            bicolaPaginas= resultado.Item1;
+            audioBase64= resultado.Item2;
 
             int conImagen = 0;
-            int n = bicolaPaginas.Tamanio();
-            for (int i = 0; i < n; i++)
+            for (int i=0; i<bicolaPaginas.Tamanio(); i++)
             {
-                Pagina p = bicolaPaginas.ExtraerAlFrente();
+                Pagina p=bicolaPaginas.ExtraerAlFrente();
                 if (p.Imagen != null) conImagen++;
                 bicolaPaginas.InsertarAlFinal(p);
             }
@@ -43,13 +41,16 @@ namespace Proyecto_Archivos_Leonida.Formularios
                 MostrarPagina();
 
             if (audioBase64 != "")
-                audio.ReproducirBucle(audioBase64);
+                AudioPlayer.ReproducirBase64(audioBase64); 
         }
 
         private void MostrarPagina()
         {
             Pagina pagina = bicolaPaginas.esFrente();
-            if (pagina == null) return;
+            if (pagina == null)
+            {
+                return;
+            }
 
             pictureBox1.Image = pagina.Imagen;
 
@@ -96,7 +97,7 @@ namespace Proyecto_Archivos_Leonida.Formularios
 
         private void Formfase5_6_FormClosing(object sender, FormClosingEventArgs e)
         {
-            audio.Detener();
+            AudioPlayer.Detener();  
             Application.Exit();
         }
 
