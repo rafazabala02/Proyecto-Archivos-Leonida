@@ -7,9 +7,9 @@ using System.Text;
 
 namespace Proyecto_Archivos_Leonida.Fases
 {
-    public class Stringbuilder
+    public class StoryBuilder
     {
-        public (Bicola<Pagina> paginas, string audio) StoryBuilder(ColaConBicola<Registro> colaGuardado)
+        public (Bicola<Pagina> paginas, string audio) Construir(ColaConBicola<Registro> colaGuardado)
         {
             Bicola<Pagina> bicolaPaginas = new Bicola<Pagina>();
             Image imagenActual = null;

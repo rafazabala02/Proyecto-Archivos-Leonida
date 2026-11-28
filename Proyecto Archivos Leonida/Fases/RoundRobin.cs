@@ -62,6 +62,11 @@ namespace Proyecto_Archivos_Leonida.Fases
         public void ProcesarOperacion(Registro registro, ColaConBicola<Registro> ColaGuardar,
         ColaConBicola<Registro> ColaEliminar, PilaConBicola<Registro> pilaAux)
         {
+            if (registro == null)
+                throw new Exception("El registro es null (Desencolar devolvio null)");
+            if (registro.Operacion == null)
+                throw new Exception("registro.Operacion es null, Id = " + registro.Id);
+
             switch (registro.Operacion)
             {
                 case "AUDIO":

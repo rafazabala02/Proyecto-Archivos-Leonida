@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Estructuras\AudioPlayer.cs" />
     <Compile Include="Estructuras\bicola.cs" />
     <Compile Include="Estructuras\ColaConBicola.cs" />
     <Compile Include="Estructuras\Nodo.cs" />
@@ -53,11 +54,66 @@
     <Compile Include="Estructuras\PilaConBicola.cs" />
     <Compile Include="Estructuras\Registro.cs" />
     <Compile Include="Fases\ChannelEnqueuer.cs" />
+    <Compile Include="Fases\Destroyer.cs" />
     <Compile Include="Fases\FileReader.cs" />
     <Compile Include="Fases\RoundRobin.cs" />
     <Compile Include="Fases\StoryBuilder.cs" />
+    <Compile Include="Formularios\Formfase1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formfase1.Designer.cs">
+      <DependentUpon>Formfase1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formfase2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formfase2.Designer.cs">
+      <DependentUpon>Formfase2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formfase3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formfase3.Designer.cs">
+      <DependentUpon>Formfase3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formfase4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formfase4.Designer.cs">
+      <DependentUpon>Formfase4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formfase5_6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formfase5_6.Designer.cs">
+      <DependentUpon>Formfase5_6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Form_inicio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Form_inicio.Designer.cs">
+      <DependentUpon>Form_inicio.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Formularios\Formfase1.resx">
+      <DependentUpon>Formfase1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formfase2.resx">
+      <DependentUpon>Formfase2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formfase3.resx">
+      <DependentUpon>Formfase3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formfase4.resx">
+      <DependentUpon>Formfase4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formfase5_6.resx">
+      <DependentUpon>Formfase5_6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Form_inicio.resx">
+      <DependentUpon>Form_inicio.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -80,8 +136,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Formularios\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

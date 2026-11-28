@@ -14,25 +14,24 @@ namespace Proyecto_Archivos_Leonida.Fases
         {
             foreach (string textolimpio in contenido.Split('\n'))
             {
-                string linea = textolimpio.TrimEnd('\r');
-                if (linea.Length == 0)
+                if (textolimpio.Length ==0)
                 {
                     continue;
                 }
 
-                Registro reg = Extraeregistro(linea);
+                Registro reg= Extraeregistro(textolimpio);
 
-                if (reg.Canal == 1)
+                if (reg.Canal==1)
                 {
                     canal1.Encolar(reg);
 
                 }
-                else if (reg.Canal == 2)
+                else if (reg.Canal==2)
                 {
                     canal2.Encolar(reg);
 
                 }
-                else if (reg.Canal == 3)
+                else if (reg.Canal==3)
                 {
                     canal3.Encolar(reg);
                 }
@@ -60,8 +59,8 @@ namespace Proyecto_Archivos_Leonida.Fases
                 }
                 else if (c == ')' || c == ']' || c == '>' || c == '}')
                 {
-                    char apertura = pila.Desapilar();
-                    string valor = buffer.ToString();
+                    char apertura= pila.Desapilar();
+                    string valor= buffer.ToString();
 
                     switch (apertura)
                     {
@@ -70,7 +69,7 @@ namespace Proyecto_Archivos_Leonida.Fases
                             id = int.Parse(valor);
                             break;
                         case '[':
-
+                            
                             canal = int.Parse(valor);
                             break;
 

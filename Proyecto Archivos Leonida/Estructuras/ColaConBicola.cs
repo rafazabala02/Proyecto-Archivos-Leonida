@@ -40,9 +40,16 @@ namespace Proyecto_Archivos_Leonida.Estructuras
             return bicola.Tamanio();
         }
 
-        public void RecorrerCola()
+        public void Recorrer(Action<T> accion)
         {
-            bicola.Recorrer();
+            for (int i=0; i<Cantidad(); i++)
+            {
+                T item = Desencolar();
+                accion(item);
+                Encolar(item);
+            }
         }
+
     }
 }
+
