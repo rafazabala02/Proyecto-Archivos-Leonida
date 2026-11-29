@@ -24,17 +24,17 @@ namespace Proyecto_Archivos_Leonida.Formularios
             bicolaPaginas= resultado.Item1;
             audioBase64= resultado.Item2;
 
-            int conImagen = 0;
+            int contImagen = 0;
             for (int i=0; i<bicolaPaginas.Tamanio(); i++)
             {
                 Pagina p=bicolaPaginas.ExtraerAlFrente();
-                if (p.Imagen != null) conImagen++;
+                if (p.Imagen != null) contImagen++;
                 bicolaPaginas.InsertarAlFinal(p);
             }
 
             listBox1.Items.Clear();
             listBox1.Items.Add("Páginas generadas: " + bicolaPaginas.Tamanio());
-            listBox1.Items.Add("Páginas con imagen: " + conImagen);
+            listBox1.Items.Add("Páginas con imagen: " + contImagen);
             listBox1.Items.Add(audioBase64 == "" ? "Audio: no hay" : "Audio: cargado");
 
             if (bicolaPaginas.Tamanio() > 0)
@@ -66,7 +66,10 @@ namespace Proyecto_Archivos_Leonida.Formularios
 
         private void btn_sig_Click(object sender, EventArgs e)
         {
-            if (bicolaPaginas == null || bicolaPaginas.Tamanio() == 0) return;
+            if (bicolaPaginas == null || bicolaPaginas.Tamanio() == 0)
+            {
+                return;
+            }
             Pagina pagina = bicolaPaginas.ExtraerAlFrente();
             bicolaPaginas.InsertarAlFinal(pagina);
             MostrarPagina();
@@ -74,7 +77,11 @@ namespace Proyecto_Archivos_Leonida.Formularios
 
         private void btn_ant_Click(object sender, EventArgs e)
         {
-            if (bicolaPaginas == null || bicolaPaginas.Tamanio() == 0) return;
+            if (bicolaPaginas==null || bicolaPaginas.Tamanio() == 0)
+            {
+                return;
+            }
+                
             Pagina pagina = bicolaPaginas.ExtraerAlFinal();
             bicolaPaginas.InsertarAlFrente(pagina);
             MostrarPagina();

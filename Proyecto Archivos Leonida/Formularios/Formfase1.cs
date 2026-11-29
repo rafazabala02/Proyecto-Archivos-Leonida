@@ -18,6 +18,7 @@ namespace Proyecto_Archivos_Leonida.Formularios
         {
             InitializeComponent();
             this.FormClosed += (s, e) => Application.Exit();
+            btn_sig.Enabled = false;
         }
         private string rutaArch = "";
         private string contenido = "";
@@ -30,32 +31,34 @@ namespace Proyecto_Archivos_Leonida.Formularios
             abrir.Title = "Seleccione el archivo de transmisiones";
             abrir.CheckFileExists = true;
 
-            if (abrir.ShowDialog() == DialogResult.OK)
+            if(abrir.ShowDialog() == DialogResult.OK)
             {
-                if (Path.GetFileName(abrir.FileName).Equals("transmisiones.txt"))
+                if(Path.GetFileName(abrir.FileName).Equals("transmisiones.txt"))
                 {
-                    rutaArch = abrir.FileName;
+                    rutaArch =abrir.FileName;
                     FileReader lector = new FileReader();
-                    contenido = lector.leer(rutaArch);
+                    contenido= lector.leer(rutaArch);
 
 
                     listBox1.Items.Clear();
                     foreach (string linea in contenido.Split('\n'))
                     {
-                        string textolimpio = linea.TrimEnd('\r');
+                        string textolimpio=linea.TrimEnd('\r');
 
-                        if (textolimpio.Length > 60)
+                        if (textolimpio.Length>60)
                             listBox1.Items.Add(textolimpio.Substring(0, 60) + "... (" + textolimpio.Length + " caracteres)");
                         else
                             listBox1.Items.Add(textolimpio);
                     }
+
+                    btn_sig.Enabled=true;
                 }
                 else
                 {
                     MessageBox.Show("Error: Solo se puede seleccionar transmisiones.txt");
                 }
             }
-     }
+        }
 
         private void btn_sig_Click(object sender, EventArgs e)
         {
